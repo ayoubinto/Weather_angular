@@ -1,0 +1,14 @@
+<div style="text-align: center;">
+    <h1>
+        Bienvenu à {{title}}
+    </h1>
+    <ul>
+        <li>Nom : {{ personne.nom }}</li>
+        <li>Prenom : {{ personne.prenom }}</li>
+    </ul>
+    <div>{{personne | json }}</div>
+    <p>{{ dirBonjour() }}</p>
+    <button (click)="goToCalcul()">Go to Calcule</button>
+    <button (click)="goTodirective()">Go to Directives</button>
+    <button (click)="goToPipe()">Go to Pipe</button>
+</div>

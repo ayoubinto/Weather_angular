@@ -1,0 +1,34 @@
+.op1{
+    width: 80%;
+    height: 30px;
+    font-size: 20px;
+    font-family: "Poppins";
+    padding-left: 15px;
+    border-radius: 3px;
+    border: 1px solid black;
+}
+.btn{
+    width: 52px;
+    height: 45px;
+    margin-left: 9px;
+    color: white;
+    background: #31124B;
+    border-radius: 24px;
+    border:none;
+    font-size: 21px;
+    font-weight: 500;
+    font-family: "Poppins";
+}
+.para{
+    font-size: 30px;
+    font-family: "Poppins";
+    font-weight: 500;
+}
+.div{
+    border: 1px solid black;
+    width: 19%;
+    margin: auto;
+    text-align: center;
+    border-radius: 19px;
+      margin-top: 13%;
+}

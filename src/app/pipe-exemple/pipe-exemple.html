@@ -1,0 +1,67 @@
+<div>
+  <h1> Demonstration des pipes basiques </h1>
+  <h2>Pipes Date </h2>
+
+  <div >
+    Date complet: {{ dateAujourd }}
+    <br/>
+
+    Short Date: {{ dateAujourd | date:'shortDate' }}<br/>
+    Medium Date: {{ dateAujourd | date:'mediumDate' }}<br/>
+    Full Date: {{ dateAujourd | date:'fullDate' }}<br/>
+
+    Time : {{ dateAujourd | date:'HH:MM' }}<br/>
+    Time : {{ dateAujourd | date:'hh:mm:ss a' }}<br/>
+    Time : {{ dateAujourd | date:'hh:mm:ss p' }}<br/>
+  </div>
+</div>
+<div>
+  <h2>Pipes Number </h2>
+
+  <div [ngStyle]="{'text-size':'14px', 'color':'green'}">
+    Nombre non-formaté : {{ nombre }}<br />
+    2 nombres Decimales après virgule : {{ nombre | number:'2.2-2' }}
+  </div>
+</div>
+<div>
+  <h2 >Pipes Devise </h2>
+
+  <div [ngStyle]="{'text-size':'14px', 'color':'green'}">
+    nombre non formaté : {{ nombre }}<br />
+    USD Doller($) : {{ nombre | currency:'USD':true }}<br />
+    USD Doller : {{ nombre | currency:'USD':false }}<br />
+  </div>
+</div>
+<div>
+  <h2 >Pipes Chaîne de caractères </h2>
+
+  <div [ngStyle]="{'text-size':'14px', 'color':'green'}">
+    message brute: {{ message }} <br />
+    Lettres en Majuscule: {{ message | uppercase }}<br />
+    Lettres en miniscule: {{ message | lowercase }}<br>
+  </div>
+
+<div>
+  <h2>Pipes Pourcentage </h2>
+
+  <div [ngStyle]="{'text-size':'14px', 'color':'green'}">
+    2 Place Formatting : {{ nombres | percent:'2' }}<br />
+  </div>
+</div>
+
+<div>
+  <input type="number" [(ngModel)]="value">
+  <p>Résultat : {{value | testPipe }}</p>
+</div><br><br><br>
+<div>
+  <input type="text" [(ngModel)]="mot">
+  <button (click)="calculer()">Calculer</button>
+  <p>Le nombre d'un caracatére : {{ nombre_ca}}</p>
+  <p>Reverse : {{ mot  | testPipe :"invers" }}</p>
+  <input type="text" [(ngModel)] = "mots" placeholder="EX : 4521">
+  <p>La sommes des chiffres : {{ value | testPipe :'add'}}</p>
+</div>
+
+
+
+

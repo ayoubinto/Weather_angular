@@ -1,0 +1,66 @@
+<h1>TP Directives</h1>
+<ul>
+    <li *ngIf="tab[0]%2 != 0;then si else sinon">
+    </li>
+    <ng-template #si>
+        <li>
+            {{tab[0]}} est impaire 
+        </li>
+    </ng-template>
+    <ng-template #sinon>
+        <li>
+            {{tab[0]}} est paire 
+        </li>
+    </ng-template>
+</ul>
+<hr>
+<hr>
+<ul>
+    <li *ngFor="let elt of tab;let i = index">
+        {{i + 1}} - {{elt}}
+    </li>
+</ul>
+<hr><hr>
+<ul>
+    <li *ngFor="let elt of tab;let i = index;let isFirst =first">
+        {{i}} : {{ elt}} : {{isFirst}}
+    </li>
+</ul>
+<hr><hr>
+<ul>
+    <ng-container *ngFor="let elt of moyennes">
+        <ng-container [ngSwitch]="true">
+            <li *ngSwitchCase="elt>=0 && elt <10">
+                Non valide : échec
+            </li>
+            <li *ngSwitchCase="elt>=10 && elt <12">
+                Valide : Moyene
+            </li>
+            <li *ngSwitchCase="elt>=12 && elt <14">
+                Valide : Assez bien
+            </li>
+            
+            <li *ngSwitchCase="elt>=14 && elt <16">
+                Valide : Bien
+            </li>
+            <li *ngSwitchDefault>
+                Valide : Très Bien
+            </li>
+        </ng-container>
+    </ng-container>
+</ul>
+<hr><hr>
+<div>
+    <h3>Directives d'attribut</h3>
+    <span [class.red]="true">Attribut prend la coleur rouge</span><br>
+    <span [ngClass]="{'blue':true}">Attribute change coleur en utilisant NgClass</span><br>
+    <span [ngStyle]="{'font-size':'14px','color':'green'}">Attirbut change style en utilsant NgStyle</span>
+    <br><br>
+    <span [class.cyan]="afficherColor">Attribut prend la couleur en utilisant la variable afficheColor</span><br>
+    <span [ngClass]="{'brown':afficherColor}">Attribut change coleur en utilisant NgClass</span><br><br>
+    <input type="button" value="Changer Couleur" (click)="changeColor()">
+    <br><br>
+    <span [class.cyan]="afficherColor">Attribut Chang couleur via la variable afficheColor</span><br>
+    <span [ngClass]="{'cyan':afficherColor,'red':!afficherColor}">Attribut Change couleur en utilisant NgClass</span><br>
+    <br>
+</div>

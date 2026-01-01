@@ -1,0 +1,36 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  margin: 0;
+  padding: 0; 
+}
+html, body { /* AJOUTER */
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  
+}
+.app-container {
+  position: relative;
+    height: 100vh; /* AJOUTER */
+  width: 100vw;  /* AJOUTER */
+  overflow: hidden; 
+}
+.bg-blur {
+  position: fixed;
+  inset: 0;                 /* top:0 right:0 bottom:0 left:0 */
+  background-image: url('/assets/thunderstorm.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(6px);
+  transform: scale(1.1);    /* évite les bords blancs */
+  z-index: 1;
+}
+.content {
+  position: relative;
+  z-index: 2; 
+    height: 100vh; /* AJOUTER */
+  overflow-y: auto; /* AJOUTER - permet scroll interne si nécessaire */
+  overflow-x: hidden;        /* optionnel (effet verre) */
+}
+

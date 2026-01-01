@@ -1,0 +1,14 @@
+<p>Jeu hasard</p>
+<ul>
+    <li *ngIf="nombers_f<5;else sinon">
+        <input type="text" [(ngModel)] = "nombre_sai" placeholder="Saisir un nombre">
+        <button (click)="Comparer()">Vérifier</button>
+        <p>{{msg}}</p>
+    </li>
+    <ng-template #sinon>
+        <li>
+            <p>Jeu terminer</p>
+            <p>Le nombre secret est : {{nombre_secret}}</p>
+        </li>
+    </ng-template>
+</ul>
